@@ -34,6 +34,19 @@ function TldrawEditorOptionsGroup() {
 		await settingsManager.updateLaserKeepDelayAfterStop(undefined)
 	}, [settingsManager])
 
+	const onStrokeWidthChange = useCallback(
+		async (value: string) => {
+			const parsedValue = parseFloat(value)
+			if (!Number.isFinite(parsedValue) || parsedValue <= 0) return
+			await settingsManager.updateStrokeWidth(parsedValue)
+		},
+		[settingsManager]
+	)
+
+	const resetStrokeWidth = useCallback(async () => {
+		await settingsManager.updateStrokeWidth(undefined)
+	}, [settingsManager])
+
 	return (
 		<>
 			<Setting
@@ -63,6 +76,22 @@ function TldrawEditorOptionsGroup() {
 								onChange={onLaserKeepDelay}
 							/>
 							<ExtraButton icon={'reset'} tooltip={'reset'} onClick={resetLaserKeepDelay} />
+						</>
+					),
+				}}
+			/>
+			<Setting
+				slots={{
+					name: 'Stroke width',
+					desc: 'Base stroke width for all shapes. Lower makes every stroke thinner. Leave empty for the tldraw default (2). Clearing the value applies when a drawing is reopened.',
+					control: (
+						<>
+							<Text
+								value={`${settings.tldrawOptions?.strokeWidth ?? ''}`}
+								placeholder="2"
+								onChange={onStrokeWidthChange}
+							/>
+							<ExtraButton icon={'reset'} tooltip={'reset'} onClick={resetStrokeWidth} />
 						</>
 					),
 				}}

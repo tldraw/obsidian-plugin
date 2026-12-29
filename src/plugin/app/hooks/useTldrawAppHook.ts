@@ -84,6 +84,14 @@ export function useTldrawAppEffects({
 			editor.setCameraOptions(settings.cameraOptions)
 		}
 
+		const strokeWidth = settings.tldrawOptions?.strokeWidth
+		if (strokeWidth !== undefined) {
+			editor.updateThemes((themes) => {
+				themes.default.strokeWidth = strokeWidth
+				return themes
+			})
+		}
+
 		editor.user.updateUserPreferences({
 			isPasteAtCursorMode: settings.clipboard?.pasteAtCursor,
 		})

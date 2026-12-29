@@ -161,6 +161,19 @@ export default class UserSettingsManager {
 		await this.updateSettings(this.#settings)
 	}
 
+	async updateStrokeWidth(strokeWidth: UserTldrawOptions['strokeWidth']) {
+		let tldrawOptions = this.#settings.tldrawOptions
+		if (strokeWidth === tldrawOptions?.strokeWidth) return
+		if (strokeWidth === undefined) {
+			delete tldrawOptions?.strokeWidth
+		} else {
+			if (!tldrawOptions) tldrawOptions = {}
+			tldrawOptions.strokeWidth = strokeWidth
+		}
+		this.#settings.tldrawOptions = Object.assign({}, tldrawOptions)
+		await this.updateSettings(this.#settings)
+	}
+
 	async updateEditorWheelBehavior(wheelBehavior: UserTLCameraOptions['wheelBehavior']) {
 		let options = this.#settings.cameraOptions
 		if (wheelBehavior === options?.wheelBehavior) return
