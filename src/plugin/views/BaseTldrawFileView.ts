@@ -1,6 +1,7 @@
 import { FileView, TFile } from 'obsidian'
 import { Root } from 'react-dom/client'
 import InFrontOfTheCanvas from 'src/plugin/app/components/InFrontOfTheCanvas'
+import PluginToolbar from 'src/plugin/app/components/PluginToolbar'
 import {
 	createRootAndRenderTldrawApp,
 	TldrawAppProps,
@@ -11,6 +12,8 @@ import { MARKDOWN_ICON_NAME, VIEW_TYPE_MARKDOWN } from 'src/plugin/constants'
 import { TLDataDocumentStore } from 'src/plugin/document/document'
 import { createDeepLinkString, parseDeepLinkString, TLDeepLink } from 'tldraw'
 import { getViewport } from 'src/plugin/viewport-storage'
+import { LassoOverlayUtil } from 'src/tldraw/tools/lasso-overlay-util'
+import { LassoSelectTool } from 'src/tldraw/tools/lasso-select-tool'
 import TldrawAssetsModal from 'src/plugin/modals/TldrawAssetsModal'
 import { ErrorHandler } from 'src/plugin/error-handler'
 
@@ -186,6 +189,25 @@ export abstract class BaseTldrawFileView<View extends FileView = FileView> {
 		return {
 			components: {
 				InFrontOfTheCanvas,
+				Toolbar: PluginToolbar,
+			},
+			tools: [LassoSelectTool],
+			overlayUtils: [LassoOverlayUtil],
+			uiOverrides: {
+				tools: (editor, tools) => {
+					return {
+						...tools,
+						[LassoSelectTool.id]: {
+							id: LassoSelectTool.id,
+							icon: 'color',
+							label: 'Lasso select',
+							kbd: 'w',
+							onSelect: () => {
+								editor.setCurrentTool(LassoSelectTool.id)
+							},
+						},
+					}
+				},
 			},
 			initialDeepLink,
 			onEditorMount: (editor) => {
