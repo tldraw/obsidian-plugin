@@ -439,6 +439,7 @@ const TldrawApp = ({
 				{...storeProps}
 				assetUrls={assetUrlsRef.current}
 				hideUi={hideUi}
+				forceMobile={plugin.settingsManager.settings.tldrawOptions?.forceMobile}
 				onUiEvent={onUiEvent}
 				overrides={overridesUiRef.current}
 				options={tldrawOptions}

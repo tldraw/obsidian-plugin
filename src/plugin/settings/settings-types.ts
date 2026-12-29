@@ -117,6 +117,12 @@ export interface TldrawPluginSettings extends LegacyFileDestinationSettings {
 		 * When the laser tool is stopped, whether to keep the delay defined by `laserDelayMs`
 		 */
 		laserKeepDelayAfterStop?: boolean
+		/**
+		 * Force the compact (mobile) layout on desktop, via tldraw's
+		 * `forceMobile` prop. Useful in narrow panes and sidebars.
+		 * Applies when a drawing is opened.
+		 */
+		forceMobile?: boolean
 	}
 	/**
 	 * Options that apply to the editor camera
