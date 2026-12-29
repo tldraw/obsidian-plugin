@@ -34,6 +34,13 @@ function TldrawEditorOptionsGroup() {
 		await settingsManager.updateLaserKeepDelayAfterStop(undefined)
 	}, [settingsManager])
 
+	const onForceMobileChange = useCallback(
+		async (value: boolean) => {
+			await settingsManager.updateForceMobile(value)
+		},
+		[settingsManager]
+	)
+
 	return (
 		<>
 			<Setting
@@ -49,6 +56,18 @@ function TldrawEditorOptionsGroup() {
 							/>
 							<ExtraButton icon={'reset'} tooltip={'reset'} onClick={resetLaserDelayMs} />
 						</>
+					),
+				}}
+			/>
+			<Setting
+				slots={{
+					name: 'Force compact (mobile) layout',
+					desc: 'Use the compact mobile layout on desktop. Useful in narrow panes and sidebars. Applies when a drawing is opened.',
+					control: (
+						<Toggle
+							value={!!settings.tldrawOptions?.forceMobile}
+							onChange={onForceMobileChange}
+						/>
 					),
 				}}
 			/>

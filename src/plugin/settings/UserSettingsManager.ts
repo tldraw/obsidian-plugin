@@ -161,6 +161,19 @@ export default class UserSettingsManager {
 		await this.updateSettings(this.#settings)
 	}
 
+	async updateForceMobile(forceMobile: UserTldrawOptions['forceMobile']) {
+		let tldrawOptions = this.#settings.tldrawOptions
+		if (forceMobile === tldrawOptions?.forceMobile) return
+		if (forceMobile === undefined) {
+			delete tldrawOptions?.forceMobile
+		} else {
+			if (!tldrawOptions) tldrawOptions = {}
+			tldrawOptions.forceMobile = forceMobile
+		}
+		this.#settings.tldrawOptions = Object.assign({}, tldrawOptions)
+		await this.updateSettings(this.#settings)
+	}
+
 	async updateEditorWheelBehavior(wheelBehavior: UserTLCameraOptions['wheelBehavior']) {
 		let options = this.#settings.cameraOptions
 		if (wheelBehavior === options?.wheelBehavior) return
