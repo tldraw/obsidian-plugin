@@ -92,6 +92,19 @@ describe('UserSettingsManager update methods', () => {
 		expect(saved).toBe(true)
 	})
 
+	it('updateStrokeWidth saves the strokeWidth option', async () => {
+		const plugin = createFakePlugin({})
+		const manager = new UserSettingsManager(plugin)
+		await manager.loadSettings()
+
+		await manager.updateStrokeWidth(1)
+		expect(manager.settings.tldrawOptions?.strokeWidth).toBe(1)
+		expect(plugin.saveSettings).toHaveBeenCalled()
+
+		await manager.updateStrokeWidth(undefined)
+		expect(manager.settings.tldrawOptions?.strokeWidth).toBeUndefined()
+	})
+
 	it('updateSettings persists before notifying subscribers', async () => {
 		const plugin = createFakePlugin({})
 		const manager = new UserSettingsManager(plugin)

@@ -13,6 +13,7 @@ function createFakeEditor() {
 		selectNone: vi.fn(),
 		setCurrentTool: vi.fn(),
 		setCameraOptions: vi.fn(),
+		updateThemes: vi.fn(),
 		updateInstanceState: vi.fn(),
 		user: { updateUserPreferences: vi.fn() },
 		options: {},
@@ -93,6 +94,39 @@ describe('useTldrawAppEffects', () => {
 		expect(editor.setCurrentTool).toHaveBeenCalledTimes(1)
 		expect(first).toHaveBeenCalledTimes(1)
 		expect(second).not.toHaveBeenCalled()
+	})
+
+	it('applies the strokeWidth setting to the default theme, and leaves themes untouched when unset', async () => {
+		const editor = createFakeEditor()
+		const settingsManager = createFakeSettingsManager()
+		settingsManager.settings.tldrawOptions = { strokeWidth: 1 }
+
+		await render({
+			editor: editor as unknown as Editor,
+			isReadonly: false,
+			selectNone: false,
+			settingsManager: settingsManager as never,
+			onEditorMount: vi.fn(),
+			setFocusedEditor: vi.fn(),
+		})
+
+		expect(editor.updateThemes).toHaveBeenCalledTimes(1)
+		const updater = editor.updateThemes.mock.calls[0][0] as (themes: {
+			default: { strokeWidth: number }
+		}) => { default: { strokeWidth: number } }
+		const themes = { default: { strokeWidth: 2 } }
+		expect(updater(themes).default.strokeWidth).toBe(1)
+
+		const unsetEditor = createFakeEditor()
+		await render({
+			editor: unsetEditor as unknown as Editor,
+			isReadonly: false,
+			selectNone: false,
+			settingsManager: createFakeSettingsManager() as never,
+			onEditorMount: vi.fn(),
+			setFocusedEditor: vi.fn(),
+		})
+		expect(unsetEditor.updateThemes).not.toHaveBeenCalled()
 	})
 
 	it('applies the initial state again, with the latest props, for a new editor', async () => {
